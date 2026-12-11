@@ -30,7 +30,7 @@ class AnimalServiceTest {
     @Test
     void retrieveNameUsingGuardedPattern() {
         var name = animalService.retrieveNameUsingGuardedPattern(new Cat(null, "Black"));
-        assertEquals(null, name);
+        assertEquals("", name);
     }
 
 
