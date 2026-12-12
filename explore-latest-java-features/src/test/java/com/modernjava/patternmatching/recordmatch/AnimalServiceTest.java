@@ -27,12 +27,23 @@ class AnimalServiceTest {
         assertEquals(expectedResult, name);
     }
 
-    @Test
-    void retrieveNameUsingGuardedPattern() {
-        var name = animalService.retrieveNameUsingGuardedPattern(new Cat(null, "Black"));
-        assertEquals("", name);
+    @ParameterizedTest
+    @MethodSource("guardedPatternInput")
+    void retrieveNameUsingGuardedPattern(Animal animal, String expectedResult) {
+        var name = animalService.retrieveNameUsingGuardedPattern(animal);
+        assertEquals(expectedResult, name);
     }
 
+
+    private static Stream<Arguments> guardedPatternInput() {
+        return Stream.of(
+                Arguments.of(new Cat("Kitty", "Black"), "Kitty"),
+                Arguments.of(new Cat(null, "Black"), ""),
+                Arguments.of(new Dog("Scooby", "Black"), "Scooby"),
+                Arguments.of(new Dog(null, "Black"), ""),
+                Arguments.of(null, "")
+        );
+    }
 
     private static Stream<Arguments> input() {
         return Stream.of(
